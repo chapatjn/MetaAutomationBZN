@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * shadcn/ui CSS custom properties
+ * Dark-first theme using a Slate palette with Blue Zones Nicoya green accents.
+ * Light mode overrides are provided beneath the :root block.
+ */
+
+@layer base {
+  :root {
+    /* ── Light theme ──────────────────────────────────────────────────── */
+    --background: 40 30% 97%;         /* warm cream */
+    --foreground: 222 47% 11%;        /* near-black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 152 42% 29%;           /* BZN deep green */
+    --primary-foreground: 40 30% 97%;
+
+    --secondary: 152 42% 90%;
+    --secondary-foreground: 152 42% 20%;
+
+    --muted: 210 40% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 185 68% 32%;            /* BZN teal */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 214 32% 88%;
+    --input: 214 32% 88%;
+    --ring: 152 42% 29%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    /* ── Dark theme (default for this dashboard) ──────────────────────── */
+    --background: 234 16% 10%;        /* BZN charcoal */
+    --foreground: 40 30% 95%;         /* warm off-white */
+
+    --card: 234 14% 14%;
+    --card-foreground: 40 30% 95%;
+
+    --popover: 234 14% 14%;
+    --popover-foreground: 40 30% 95%;
+
+    --primary: 152 56% 55%;           /* bright leaf green */
+    --primary-foreground: 234 16% 10%;
+
+    --secondary: 234 14% 20%;
+    --secondary-foreground: 40 30% 90%;
+
+    --muted: 234 14% 18%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 185 68% 45%;            /* BZN teal bright */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 234 14% 22%;
+    --input: 234 14% 22%;
+    --ring: 152 56% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar — dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+}
+
+@layer utilities {
+  /* Glass-morphism card used in the dashboard */
+  .glass-card {
+    @apply bg-card/70 backdrop-blur-sm border border-border/50 rounded-lg shadow-md;
+  }
+
+  /* Gradient heading */
+  .gradient-text {
+    @apply bg-gradient-to-r from-bzn-green-light to-bzn-teal bg-clip-text text-transparent;
+  }
+}
